@@ -1,0 +1,280 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 20px;
+}
+
+/* Calculator container */
+.calculator {
+    background: linear-gradient(145deg, #2d2d44, #1a1a2e);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 
+        0 25px 50px rgba(249, 247, 247, 0.634),
+        0 0 0 1px rgba(248, 246, 246, 0.474),
+        inset 0 1px 0 rgba(243, 240, 240, 0.741);
+    max-width: 350px;
+    width: 100%;
+}
+
+/* Display area */
+.display {
+    background: linear-gradient(180deg, #15151588 0%, #11111182 100%);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    word-wrap: break-word;
+    word-break: break-all;
+    box-shadow: 
+        inset 0 4px 10px rgba(0, 0, 0, 0.5),
+        0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.previous-operand {
+    color: rgb(253, 251, 251);
+    font-size: 1.2rem;
+    min-height: 24px;
+    margin-bottom: 5px;
+}
+
+.current-operand {
+    color: #f2eded;
+    font-size: 2.5rem;
+    font-weight: 300;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Buttons grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Button base styles */
+.btn {
+    border: none;
+    border-radius: 12px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(167, 55, 55, 0.1) 0%, transparent 50%);
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+/* Number buttons */
+.btn-number {
+    background: linear-gradient(145deg, #786c95, #2a2a40);
+    color: #0d0c0dd0;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-number:hover {
+    background: linear-gradient(145deg, #4a4a6a, #3d3d5c);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-number:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 2px 10px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Zero button spans two columns */
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* Operator buttons */
+.btn-operator {
+    background: linear-gradient(145deg, #4a90d9, #3a7bc8);
+    color: #fff;
+    box-shadow: 
+        0 4px 15px rgba(74, 144, 217, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-operator:hover {
+    background: linear-gradient(145deg, #5aa0e9, #4a90d9);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(74, 144, 217, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-operator:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 2px 10px rgba(74, 144, 217, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Clear button */
+.btn-clear {
+    background: linear-gradient(145deg, #e74c3c, #c0392b);
+    color: #fff;
+    box-shadow: 
+        0 4px 15px rgba(231, 76, 60, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-clear:hover {
+    background: linear-gradient(145deg, #f75c4c, #e74c3c);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(231, 76, 60, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-clear:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 2px 10px rgba(231, 76, 60, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Delete button */
+.btn-delete {
+    background: linear-gradient(145deg, #e67e22, #d35400);
+    color: #fff;
+    box-shadow: 
+        0 4px 15px rgba(230, 126, 34, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-delete:hover {
+    background: linear-gradient(145deg, #f68e32, #e67e22);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(230, 126, 34, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-delete:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 2px 10px rgba(230, 126, 34, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Equals button */
+.btn-equals {
+    background: linear-gradient(145deg, #2ecc71, #27ae60);
+    color: #fff;
+    box-shadow: 
+        0 4px 15px rgba(46, 204, 113, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-equals:hover {
+    background: linear-gradient(145deg, #3edc81, #2ecc71);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(46, 204, 113, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-equals:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 2px 10px rgba(46, 204, 113, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Keyboard hint */
+.keyboard-hint {
+    margin-top: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    max-width: 350px;
+}
+
+/* Button press animation */
+@keyframes buttonPress {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.btn.pressed {
+    animation: buttonPress 0.1s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .calculator {
+        padding: 15px;
+    }
+    
+    .btn {
+        padding: 15px;
+        font-size: 1.2rem;
+    }
+    
+    .current-operand {
+        font-size: 2rem;
+    }
+    
+    .previous-operand {
+        font-size: 1rem;
+    }
+    
+    .buttons {
+        gap: 8px;
+    }
+}
+
+/* Focus styles for accessibility */
+.btn:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* Error state */
+.display.error .current-operand {
+    color: #ca207d79;
+}
